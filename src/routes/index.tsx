@@ -1,23 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { About, Footer, Hero, Navbar, Process, Services, VideoLightbox, Why, Works } from "@/components/site/Sections";
+import { Contact } from "@/components/site/Contact";
+import { SHOWREEL } from "@/lib/site-content";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Cryptic AI Studio — Cinematic AI Video Ads" },
+      { name: "description", content: "Cinematic AI-generated video ads that capture attention and make brands unforgettable." },
+      { property: "og:title", content: "Cryptic AI Studio — Cinematic AI Video Ads" },
+      { property: "og:description", content: "Turning Ideas into Visual Experiences." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [video, setVideo] = useState<{ src: string; title: string } | null>(null);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="grain">
+      <Navbar />
+      <main>
+        <Hero onShowreel={() => setVideo({ src: SHOWREEL, title: "Showreel" })} />
+        <About />
+        <Works onOpen={(src, title) => setVideo({ src, title })} />
+        <Services />
+        <Process />
+        <Why />
+        <Contact />
+      </main>
+      <Footer />
+      <VideoLightbox video={video} onClose={() => setVideo(null)} />
     </div>
   );
 }

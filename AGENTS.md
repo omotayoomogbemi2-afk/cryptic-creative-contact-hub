@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site copy and links live in src/lib/site-content.ts — single place for the owner to edit content.
+- Contact form inserts into contact_submissions (anon insert-only RLS) — no email domain yet, so submissions are stored, not emailed.
