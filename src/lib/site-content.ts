@@ -1,6 +1,6 @@
 // All editable site content lives here.
 export const CONTACT = {
-  email: "victoromogbrmi@gmail.com",
+  email: "victoromogbemi@gmail.com",
   whatsappUrl: `https://wa.me/2349020137358?text=${encodeURIComponent("Hi Cryptic AI Studio, I'd like to discuss a video ad project.")}`,
   tiktokUrl: "https://www.tiktok.com/@heycryptic",
 };
