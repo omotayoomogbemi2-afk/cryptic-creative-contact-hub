@@ -3,7 +3,7 @@ import glovo from "@/assets/videos/glovo.mp4.asset.json";
 import kayla from "@/assets/videos/kayla.mp4.asset.json";
 import monster from "@/assets/videos/monster_final_reduced.mp4.asset.json";
 import opay from "@/assets/videos/opay_final_reduced.mp4.asset.json";
-import scene1 from "@/assets/videos/scene_1_1.mp4.asset.json";
+import magicChoco from "@/assets/videos/magic_choco.mp4.asset.json";
 import academie from "@/assets/videos/academie_collagene_reduced.mp4.asset.json";
 import fearless from "@/assets/videos/fearless.mp4.asset.json";
 // All editable site content lives here.
@@ -22,7 +22,7 @@ export const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const SHOWREEL = kayla.url;
+export const SHOWREEL = magicChoco.url;
 
 export const CATEGORIES = ["All", "Product Commercials", "UGC Ads", "Cinematic Ads", "Social Ads"] as const;
 
@@ -33,7 +33,7 @@ export const WORKS = [
   { title: "Opay", category: "Social Ads", video: opay.url, size: "sm" },
   { title: "Glovo", category: "Social Ads", video: glovo.url, size: "sm" },
   { title: "Académie Collagène", category: "Product Commercials", video: academie.url, size: "sm" },
-  { title: "Magic Choco", category: "Cinematic Ads", video: scene1.url, size: "sm" },
+  { title: "Magic Choco", category: "Cinematic Ads", video: magicChoco.url, size: "sm" },
   { title: "FEARLESS", category: "Cinematic Ads", video: fearless.url, size: "sm" },
 ] as const;
 
@@ -72,6 +72,6 @@ export const HERO_VIDEOS = [
   { src: opay.url, label: "Social Ad" },
   { src: glovo.url, label: "Social Ad" },
   { src: academie.url, label: "Product Commercial" },
-  { src: scene1.url, label: "Cinematic Ad" },
+  { src: magicChoco.url, label: "Cinematic Ad" },
   { src: fearless.url, label: "Cinematic Ad" },
 ];
