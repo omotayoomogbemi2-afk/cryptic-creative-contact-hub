@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { z } from "zod";
-import { CheckCircle2, Mail } from "lucide-react";
+import { CheckCircle2, Instagram, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BUDGETS, CONTACT, PROJECT_TYPES } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
@@ -74,9 +74,14 @@ export function Contact() {
             <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
           </a>
           <div><p className="text-xs uppercase tracking-widest"><span className="text-gradient">Follow</span></p>
-            <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-3 hover:underline">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><TikTokIcon className="h-4 w-4" /></span>@heycryptic on TikTok
-            </a></div>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="Cryptic AI Studio on TikTok" className="group inline-flex items-center gap-3 hover:underline">
+                <span className="social-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border"><TikTokIcon className="h-4 w-4" /></span>@heycryptic on TikTok
+              </a>
+              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Cryptic AI Studio on Instagram" className="group inline-flex items-center gap-3 hover:underline">
+                <span className="social-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border"><Instagram className="h-4 w-4" /></span>@heycryptic on Instagram
+              </a>
+            </div></div>
         </div>
       </div>
     </div></section>

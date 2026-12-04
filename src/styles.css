@@ -195,6 +195,20 @@ body { font-family: var(--font-sans); }
   border-image: var(--divider-gradient) 1;
 }
 
+.social-icon {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.social-icon:hover,
+.social-icon:focus-visible,
+.group:hover .social-icon,
+.group:focus-visible .social-icon {
+  background-color: var(--accent);
+  box-shadow: 0 0 18px -3px var(--glow-violet), 0 0 12px -3px var(--glow-cyan);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-icon { transition: none; }
+}
+
 @keyframes float-a { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(4%,6%) scale(1.08); } }
 @keyframes float-b { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-5%,-4%) scale(1.05); } }
 .glow-orb { position: absolute; border-radius: 9999px; filter: blur(110px); pointer-events: none; }

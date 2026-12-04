@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Menu, Play, X, Lightbulb, BookOpen, ScanEye, Sparkles, Wand2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Menu, Play, X, Lightbulb, BookOpen, ScanEye, Sparkles, Wand2, Instagram } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CATEGORIES, CONTACT, NAV, PROCESS, SERVICES, SHOWREEL, WHY, WORKS } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
@@ -235,9 +235,14 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-3 md:items-end">
           <a href={`mailto:${CONTACT.email}`} className="text-sm text-muted-foreground hover:text-foreground">{CONTACT.email}</a>
-          <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:bg-accent">
-            <TikTokIcon className="h-4 w-4" />
-          </a>
+          <div className="flex items-center gap-3">
+            <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="Cryptic AI Studio on TikTok" className="social-icon flex h-10 w-10 items-center justify-center rounded-full border border-border">
+              <TikTokIcon className="h-4 w-4" />
+            </a>
+            <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Cryptic AI Studio on Instagram" className="social-icon flex h-10 w-10 items-center justify-center rounded-full border border-border">
+              <Instagram className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
       <div className="divider-gradient" /><p className="py-6 text-center text-xs text-muted-foreground">© 2026 Cryptic AI Studio. All rights reserved.</p>
