@@ -5,6 +5,7 @@ import monster from "@/assets/videos/monster_final_reduced.mp4.asset.json";
 import opay from "@/assets/videos/opay_final_reduced.mp4.asset.json";
 import scene1 from "@/assets/videos/scene_1_1.mp4.asset.json";
 import academie from "@/assets/videos/academie_collagene_reduced.mp4.asset.json";
+import fearless from "@/assets/videos/fearless.mp4.asset.json";
 // All editable site content lives here.
 export const CONTACT = {
   email: "victoromogbemi@gmail.com",
@@ -32,6 +33,7 @@ export const WORKS = [
   { title: "Glovo", category: "Social Ads", video: glovo.url, size: "sm" },
   { title: "Académie Collagène", category: "Product Commercials", video: academie.url, size: "sm" },
   { title: "Magic Choco", category: "Cinematic Ads", video: scene1.url, size: "sm" },
+  { title: "FEARLESS", category: "Cinematic Ads", video: fearless.url, size: "sm" },
 ] as const;
 
 export const SERVICES = [
