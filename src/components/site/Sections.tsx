@@ -98,7 +98,23 @@ export function About() {
         </Reveal>
       </div>
       <Reveal delay={0.2} className="overflow-hidden rounded-lg border border-border">
-        <video className="aspect-[4/5] h-full w-full object-cover" src={WORKS[1].video} autoPlay muted loop playsInline preload="none" />
+                <video
+          className="aspect-[4/5] h-full w-full object-cover"
+          src={WORKS[1].video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onLoadedMetadata={(e) => {
+            e.currentTarget.currentTime = 0.5;
+          }}
+          onTimeUpdate={(e) => {
+            if (e.currentTarget.currentTime < 0.5) {
+              e.currentTarget.currentTime = 0.5;
+            }
+          }}
+        />
       </Reveal>
       </div>
     </section>
