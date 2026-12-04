@@ -6,12 +6,12 @@ import { Reveal } from "./Reveal";
 import { TikTokIcon } from "./icons";
 
 const btnPrimary =
-  "inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex items-center gap-2 rounded-full btn-brand px-6 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const btnGhost =
   "inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function Eyebrow({ children }: { children: string }) {
-  return <p className="mb-6 text-xs uppercase tracking-[0.3em] text-muted-foreground">{children}</p>;
+  return <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em]"><span className="text-gradient">{children}</span></p>;
 }
 
 export function Navbar() {
@@ -24,7 +24,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all ${scrolled ? "border-b border-border bg-background/70 backdrop-blur-xl" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-all ${scrolled ? "nav-gradient-border bg-background/70 backdrop-blur-xl" : ""}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
         <a href="#top" className="font-display text-sm font-bold tracking-[0.25em]">CRYPTIC AI STUDIO</a>
         <div className="hidden items-center gap-8 md:flex">
@@ -55,10 +55,12 @@ export function Hero({ onShowreel }: { onShowreel: () => void }) {
     <section id="top" className="relative flex min-h-screen items-end overflow-hidden">
       <video className="absolute inset-0 h-full w-full object-cover" src={SHOWREEL} autoPlay muted loop playsInline />
       <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/30" />
+      <div aria-hidden className="glow-orb glow-orb-violet -left-40 -top-40 h-[36rem] w-[36rem]" />
+      <div aria-hidden className="glow-orb glow-orb-cyan -right-40 top-1/3 h-[32rem] w-[32rem]" />
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-24 md:px-10 md:pb-32">
         <Reveal><Eyebrow>AI Video Production Studio</Eyebrow></Reveal>
         <Reveal delay={0.1}>
-          <h1 className="max-w-5xl font-display text-5xl font-bold leading-[1.02] md:text-8xl">Turning Ideas into Visual Experiences.</h1>
+          <h1 className="max-w-5xl font-display text-5xl font-bold leading-[1.02] md:text-8xl">Turning Ideas into <span className="text-gradient">Visual Experiences.</span></h1>
         </Reveal>
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-xl text-lg text-muted-foreground">We create cinematic AI-generated video ads that capture attention and make brands unforgettable.</p>
@@ -75,7 +77,8 @@ export function Hero({ onShowreel }: { onShowreel: () => void }) {
 
 export function About() {
   return (
-    <section id="about" className="mx-auto grid max-w-7xl gap-16 px-6 py-32 md:grid-cols-2 md:px-10">
+    <section id="about" className="section-plain">
+      <div className="mx-auto grid max-w-7xl gap-16 px-6 py-32 md:grid-cols-2 md:px-10">
       <div>
         <Reveal><Eyebrow>About</Eyebrow></Reveal>
         <Reveal delay={0.1}>
@@ -84,15 +87,17 @@ export function About() {
         <Reveal delay={0.2}>
           <p className="mt-8 text-lg text-muted-foreground">Cryptic AI Studio blends creative direction, narrative craft and cutting-edge AI to produce video ads that feel like films. We move at the speed of ideas, without losing the soul of great storytelling.</p>
         </Reveal>
-        <Reveal delay={0.3} className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-8">
+        <Reveal delay={0.3} className="relative mt-12 grid grid-cols-3 gap-6 pt-8">
+          <div className="divider-gradient absolute inset-x-0 top-0" />
           {[["50+", "Ads Created"], ["30+", "Brands"], ["100%", "Custom"]].map(([n, l]) => (
-            <div key={l}><p className="font-display text-3xl font-bold md:text-4xl">{n}</p><p className="mt-1 text-sm text-muted-foreground">{l}</p></div>
+            <div key={l}><p className="font-display text-3xl font-bold md:text-4xl"><span className="text-gradient">{n}</span></p><p className="mt-1 text-sm text-muted-foreground">{l}</p></div>
           ))}
         </Reveal>
       </div>
       <Reveal delay={0.2} className="overflow-hidden rounded-lg border border-border">
         <video className="aspect-[4/5] h-full w-full object-cover" src={WORKS[1].video} autoPlay muted loop playsInline preload="none" />
       </Reveal>
+      </div>
     </section>
   );
 }
@@ -104,13 +109,13 @@ function WorkCard({ w, onOpen }: { w: (typeof WORKS)[number]; onOpen: () => void
       onClick={onOpen}
       onMouseEnter={() => void ref.current?.play().catch(() => {})}
       onMouseLeave={() => ref.current?.pause()}
-      className={`group relative cursor-none overflow-hidden rounded-lg border border-border bg-card text-left ${w.size === "lg" ? "md:col-span-2 md:row-span-2" : ""}`}
+      className={`group card-glow cursor-none overflow-hidden rounded-lg border border-border bg-card text-left ${w.size === "lg" ? "md:col-span-2 md:row-span-2" : ""}`}
     >
       <video ref={ref} src={w.video} muted loop playsInline preload="metadata" className="h-full min-h-64 w-full object-cover transition duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-linear-to-t from-background/90 via-transparent to-transparent" />
       <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center rounded-full bg-primary text-xs font-medium uppercase tracking-widest text-primary-foreground opacity-0 transition group-hover:scale-100 group-hover:opacity-100">Play</span>
       <div className="absolute bottom-0 flex w-full items-end justify-between p-5">
-        <div><p className="text-xs uppercase tracking-widest text-muted-foreground">{w.category}</p><p className="mt-1 font-display text-xl font-semibold">{w.title}</p></div>
+        <div><p className="text-xs uppercase tracking-widest"><span className="text-gradient">{w.category}</span></p><p className="mt-1 font-display text-xl font-semibold">{w.title}</p></div>
         <Play className="h-5 w-5" />
       </div>
     </button>
@@ -121,7 +126,7 @@ export function Works({ onOpen }: { onOpen: (src: string, title: string) => void
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("All");
   const list = WORKS.filter((w) => cat === "All" || w.category === cat);
   return (
-    <section id="work" className="bg-secondary py-32">
+    <section id="work" className="section-glow-tr py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal><Eyebrow>Selected Works</Eyebrow></Reveal>
         <Reveal delay={0.1}><h2 className="font-display text-4xl font-bold md:text-6xl">Films that move brands.</h2></Reveal>
@@ -151,19 +156,21 @@ export function VideoLightbox({ video, onClose }: { video: { src: string; title:
 
 export function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-6 py-32 md:px-10">
+    <section id="services" className="section-plain"><div className="mx-auto max-w-7xl px-6 py-32 md:px-10">
       <Reveal><Eyebrow>Services</Eyebrow></Reveal>
       <Reveal delay={0.1}><h2 className="font-display text-4xl font-bold md:text-6xl">What we create.</h2></Reveal>
-      <div className="mt-14 border-t border-border">
+      <div className="mt-14"><div className="divider-gradient" />
         {SERVICES.map(([t, d], i) => (
           <Reveal key={t} delay={i * 0.05}>
-            <a href="#contact" className="group grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-8 transition hover:pl-3">
-              <span className="text-sm text-muted-foreground">0{i + 1}</span>
+            <a href="#contact" className="group card-glow grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 rounded-lg px-3 py-8 transition hover:pl-6">
+              <span className="text-sm font-medium"><span className="text-gradient">0{i + 1}</span></span>
               <div className="min-w-0"><p className="font-display text-2xl font-semibold md:text-3xl">{t}</p><p className="mt-2 text-muted-foreground">{d}</p></div>
               <ArrowUpRight className="h-6 w-6 shrink-0 text-muted-foreground transition group-hover:rotate-45 group-hover:text-foreground" />
             </a>
+            <div className="divider-gradient" />
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -171,14 +178,14 @@ export function Services() {
 
 export function Process() {
   return (
-    <section id="process" className="bg-secondary py-32">
+    <section id="process" className="section-glow-bl py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal><Eyebrow>Creative Process</Eyebrow></Reveal>
         <Reveal delay={0.1}><h2 className="font-display text-4xl font-bold md:text-6xl">From brief to final cut.</h2></Reveal>
         <div className="mt-16 grid gap-10 md:grid-cols-5">
           {PROCESS.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.08} className="border-t border-border pt-6">
-              <p className="font-display text-4xl font-bold text-muted-foreground">0{i + 1}</p>
+            <Reveal key={t} delay={i * 0.08} className="relative pt-6">
+              <div className="divider-gradient absolute inset-x-0 top-0" /><p className="font-display text-4xl font-bold"><span className="text-gradient">0{i + 1}</span></p>
               <p className="mt-4 font-display text-lg font-semibold">{t}</p>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
             </Reveal>
@@ -192,7 +199,7 @@ export function Process() {
 const WHY_ICONS = [Lightbulb, BookOpen, ScanEye, Sparkles, Wand2];
 export function Why() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-32 md:px-10">
+    <section className="section-plain"><div className="mx-auto max-w-7xl px-6 py-32 md:px-10">
       <Reveal><Eyebrow>Why Work With Us</Eyebrow></Reveal>
       <Reveal delay={0.1}><h2 className="font-display text-4xl font-bold md:text-6xl">Built different.</h2></Reveal>
       <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
@@ -207,13 +214,14 @@ export function Why() {
           );
         })}
       </div>
+      </div>
     </section>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-secondary">
+    <footer className="section-plain"><div className="divider-gradient" />
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3 md:px-10">
         <div>
           <p className="font-display text-sm font-bold tracking-[0.25em]">CRYPTIC AI STUDIO</p>
@@ -229,7 +237,7 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 Cryptic AI Studio. All rights reserved.</p>
+      <div className="divider-gradient" /><p className="py-6 text-center text-xs text-muted-foreground">© 2026 Cryptic AI Studio. All rights reserved.</p>
     </footer>
   );
 }

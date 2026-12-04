@@ -40,8 +40,8 @@ export function Contact() {
   const Err = ({ k }: { k: keyof Errors }) => (errors[k] ? <p className="mt-1 text-xs text-destructive">{errors[k]}</p> : null);
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-6 py-32 md:px-10">
-      <Reveal><p className="mb-6 text-xs uppercase tracking-[0.3em] text-muted-foreground">Contact</p></Reveal>
+    <section id="contact" className="section-glow-tr"><div className="mx-auto max-w-7xl px-6 py-32 md:px-10">
+      <Reveal><p className="mb-6 text-xs font-medium uppercase tracking-[0.3em]"><span className="text-gradient">Contact</span></p></Reveal>
       <Reveal delay={0.1}><h2 className="max-w-4xl font-display text-4xl font-bold leading-tight md:text-7xl">Let's Create Something Unforgettable.</h2></Reveal>
       <div className="mt-16 grid gap-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {status === "done" ? (
@@ -60,7 +60,7 @@ export function Contact() {
               <select id="budget" name="budget" defaultValue="" className={`${field} bg-background`}><option value="" disabled>Select…</option>{BUDGETS.map((b) => <option key={b}>{b}</option>)}</select><Err k="budget" /></div>
             <div className="sm:col-span-2"><label htmlFor="message" className="mb-2 block text-sm">Message</label><textarea id="message" name="message" rows={5} className={field} placeholder="Tell us about your brand and idea" /><Err k="message" /></div>
             <div className="sm:col-span-2">
-              <button disabled={status === "sending"} className="rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-50">
+              <button disabled={status === "sending"} className="rounded-full btn-brand px-8 py-3 text-sm font-semibold disabled:opacity-50">
                 {status === "sending" ? "Sending…" : "Send Message"}
               </button>
               {status === "error" && <p className="mt-3 text-sm text-destructive">Something went wrong. Please try again or email us directly.</p>}
@@ -68,17 +68,17 @@ export function Contact() {
           </form>
         )}
         <div className="flex flex-col gap-8">
-          <div><p className="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
+          <div><p className="text-xs uppercase tracking-widest"><span className="text-gradient">Email</span></p>
             <a href={`mailto:${CONTACT.email}`} className="mt-2 inline-flex items-center gap-2 break-all text-lg hover:underline"><Mail className="h-4 w-4 shrink-0" />{CONTACT.email}</a></div>
           <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 self-start rounded-full bg-whatsapp px-6 py-3 text-sm font-medium text-whatsapp-foreground transition hover:opacity-90">
             <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
           </a>
-          <div><p className="text-xs uppercase tracking-widest text-muted-foreground">Follow</p>
+          <div><p className="text-xs uppercase tracking-widest"><span className="text-gradient">Follow</span></p>
             <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-3 hover:underline">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border"><TikTokIcon className="h-4 w-4" /></span>@heycryptic on TikTok
             </a></div>
         </div>
       </div>
-    </section>
+    </div></section>
   );
 }
