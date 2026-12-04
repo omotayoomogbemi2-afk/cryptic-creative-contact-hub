@@ -62,3 +62,15 @@ export const WHY = [
 
 export const PROJECT_TYPES = ["Product Commercial", "UGC Ad", "Cinematic Brand Ad", "Animation", "Social Media Ad", "Other"];
 export const BUDGETS = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+"];
+
+// Hero background clips — add or remove entries to change the rotation.
+export const HERO_VIDEOS = [
+  { src: kayla.url, label: "Cinematic Ad" },
+  { src: monster.url, label: "Product Commercial" },
+  { src: silk.url, label: "UGC Ad" },
+  { src: opay.url, label: "Social Ad" },
+  { src: glovo.url, label: "Social Ad" },
+  { src: academie.url, label: "Product Commercial" },
+  { src: scene1.url, label: "Cinematic Ad" },
+  { src: fearless.url, label: "Cinematic Ad" },
+];

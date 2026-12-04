@@ -31,3 +31,5 @@ use the editor.
 
 - Site copy and links live in src/lib/site-content.ts — single place for the owner to edit content.
 - Contact form inserts into contact_submissions (anon insert-only RLS) — no email domain yet, so submissions are stored, not emailed.
+
+- Hero background clips come from HERO_VIDEOS in site-content.ts; HeroBackground mounts only current+next video to keep load light.

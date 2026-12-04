@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Menu, Play, X, Lightbulb, BookOpen, ScanEye, S
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { CATEGORIES, CONTACT, NAV, PROCESS, SERVICES, SHOWREEL, WHY, WORKS } from "@/lib/site-content";
 import { Reveal } from "./Reveal";
+import { HeroBackground } from "./HeroBackground";
 import { TikTokIcon } from "./icons";
 
 const btnPrimary =
@@ -53,7 +54,7 @@ export function Navbar() {
 export function Hero({ onShowreel }: { onShowreel: () => void }) {
   return (
     <section id="top" className="relative flex min-h-screen items-end overflow-hidden">
-      <video className="absolute inset-0 h-full w-full object-cover" src={SHOWREEL} autoPlay muted loop playsInline />
+      <HeroBackground />
       <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-background/30" />
       <div aria-hidden className="glow-orb glow-orb-violet -left-40 -top-40 h-[36rem] w-[36rem]" />
       <div aria-hidden className="glow-orb glow-orb-cyan -right-40 top-1/3 h-[32rem] w-[32rem]" />
@@ -70,7 +71,7 @@ export function Hero({ onShowreel }: { onShowreel: () => void }) {
           <button onClick={onShowreel} className={`${btnGhost} flex-1 justify-center`}><Play className="h-4 w-4" /> Watch Showreel</button>
         </Reveal>
       </div>
-      <a href="#about" aria-label="Scroll down" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground"><ArrowDown /></a>
+      <a href="#about" aria-label="Scroll down" className="absolute bottom-8 left-1/2 z-30 -translate-x-1/2 animate-bounce text-muted-foreground"><ArrowDown /></a>
     </section>
   );
 }
