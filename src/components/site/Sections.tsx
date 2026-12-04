@@ -28,10 +28,12 @@ export function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-40 transition-all ${scrolled ? "nav-gradient-border bg-background/70 backdrop-blur-xl" : ""}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
         <a href="#top" className="font-display text-sm font-bold tracking-[0.25em]">CRYPTIC AI STUDIO</a>
-        <div className="hidden items-center gap-8 md:flex">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="text-sm text-muted-foreground transition hover:text-foreground">{n.label}</a>
-          ))}
+        <div className="hidden items-center gap-4 md:flex">
+          <div className="glass-panel flex items-center gap-1 rounded-full px-3 py-3">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="rounded-full px-3 py-1 text-sm text-foreground/90 transition hover:text-foreground">{n.label}</a>
+            ))}
+          </div>
           <a href="#contact" className={btnPrimary}>Let's Work Together</a>
         </div>
         <button className="md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu /></button>
