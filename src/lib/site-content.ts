@@ -31,7 +31,7 @@ export const WORKS = [
   { title: "Opay", category: "Social Ads", video: opay.url, size: "sm" },
   { title: "Glovo", category: "Social Ads", video: glovo.url, size: "sm" },
   { title: "Académie Collagène", category: "Product Commercials", video: academie.url, size: "sm" },
-  { title: "Scene One", category: "Cinematic Ads", video: scene1.url, size: "sm" },
+  { title: "Magic Choco", category: "Cinematic Ads", video: scene1.url, size: "sm" },
 ] as const;
 
 export const SERVICES = [
