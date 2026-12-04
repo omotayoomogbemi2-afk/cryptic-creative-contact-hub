@@ -112,7 +112,7 @@ function WorkCard({ w, onOpen }: { w: (typeof WORKS)[number]; onOpen: () => void
       onClick={onOpen}
       onMouseEnter={() => void ref.current?.play().catch(() => {})}
       onMouseLeave={() => ref.current?.pause()}
-      className={`group card-glow cursor-none overflow-hidden rounded-lg border border-border bg-card text-left ${w.size === "lg" ? "md:col-span-2 md:row-span-2" : ""}`}
+      className={`group card-glow cursor-pointer overflow-hidden rounded-lg border border-border bg-card text-left ${w.size === "lg" ? "md:col-span-2 md:row-span-2" : ""}`}
     >
       <video ref={ref} src={w.video} muted loop playsInline preload="metadata" className="h-full min-h-64 w-full object-cover transition duration-700 group-hover:scale-105" />
       <div className="absolute inset-0 bg-linear-to-t from-background/90 via-transparent to-transparent" />
