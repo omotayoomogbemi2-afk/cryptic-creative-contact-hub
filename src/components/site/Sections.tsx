@@ -107,14 +107,43 @@ export function About() {
 
 function WorkCard({ w, onOpen }: { w: (typeof WORKS)[number]; onOpen: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const previewStart = w.title === "Monster Energy" ? 0.5 : 0;
+
   return (
     <button
       onClick={onOpen}
-      onMouseEnter={() => void ref.current?.play().catch(() => {})}
-      onMouseLeave={() => ref.current?.pause()}
+      onMouseEnter={() => {
+        const v = ref.current;
+        if (!v) return;
+        if (previewStart > 0 && v.currentTime < previewStart) {
+          v.currentTime = previewStart;
+        }
+        void v.play().catch(() => {});
+      }}
+      onMouseLeave={() => {
+        const v = ref.current;
+        if (!v) return;
+        v.pause();
+        if (previewStart > 0) {
+          v.currentTime = previewStart;
+        }
+      }}
       className={`group card-glow cursor-pointer overflow-hidden rounded-lg border border-border bg-card text-left ${w.size === "lg" ? "md:col-span-2 md:row-span-2" : ""}`}
     >
-      <video ref={ref} src={w.video} muted loop playsInline preload="metadata" className="h-full min-h-64 w-full object-cover transition duration-700 group-hover:scale-105" />
+      <video
+        ref={ref}
+        src={w.video}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onLoadedMetadata={(e) => {
+          if (previewStart > 0) {
+            e.currentTarget.currentTime = previewStart;
+          }
+        }}
+        className="h-full min-h-64 w-full object-cover transition duration-700 group-hover:scale-105"
+      />
       <div className="absolute inset-0 bg-linear-to-t from-background/90 via-transparent to-transparent" />
       <span className="pointer-events-none absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center rounded-full bg-primary text-xs font-medium uppercase tracking-widest text-primary-foreground opacity-0 transition group-hover:scale-100 group-hover:opacity-100">Play</span>
       <div className="absolute bottom-0 flex w-full items-end justify-between p-5">
