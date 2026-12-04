@@ -1,14 +1,21 @@
-# Welcome to your Lovable project
+# Cryptic Creative Contact Hub
+
+Update the Contact section and footer with these real details:
+- Email: victoromogbrmi@gmail.com (mailto link)
+- WhatsApp: https://wa.me/2349020137358 with the prefilled message "Hi Cryptic AI Studio, I'd like to discuss a video ad project."
+- TikTok: https://www.tiktok.com/@heycryptic
+
+Remove the Instagram, LinkedIn and YouTube icons for now and keep only TikTok. Add a floating WhatsApp button at the bottom right of every page using the same link. Make the contact form send submissions to victoromogbrmi@gmail.com.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/557ec976-bfe5-4646-a0c4-c145ec1cca1a).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +27,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
