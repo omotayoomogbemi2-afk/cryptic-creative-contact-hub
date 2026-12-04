@@ -65,9 +65,9 @@ export function Hero({ onShowreel }: { onShowreel: () => void }) {
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-xl text-lg text-muted-foreground">We create cinematic AI-generated video ads that capture attention and make brands unforgettable.</p>
         </Reveal>
-        <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-4">
-          <a href="#contact" className={btnPrimary}>Let's Work Together <ArrowUpRight className="h-4 w-4" /></a>
-          <button onClick={onShowreel} className={btnGhost}><Play className="h-4 w-4" /> Watch Showreel</button>
+        <Reveal delay={0.3} className="mt-10 flex w-full flex-col gap-4 sm:flex-row">
+          <a href="#contact" className={`${btnPrimary} flex-1 justify-center`}>Let's Work Together <ArrowUpRight className="h-4 w-4" /></a>
+          <button onClick={onShowreel} className={`${btnGhost} flex-1 justify-center`}><Play className="h-4 w-4" /> Watch Showreel</button>
         </Reveal>
       </div>
       <a href="#about" aria-label="Scroll down" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground"><ArrowDown /></a>
