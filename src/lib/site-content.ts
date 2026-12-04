@@ -1,3 +1,10 @@
+import silk from "@/assets/videos/silk_elements_ugc_ad_9x16_v2.mp4.asset.json";
+import glovo from "@/assets/videos/glovo.mp4.asset.json";
+import kayla from "@/assets/videos/kayla.mp4.asset.json";
+import monster from "@/assets/videos/monster_final_reduced.mp4.asset.json";
+import opay from "@/assets/videos/opay_final_reduced.mp4.asset.json";
+import scene1 from "@/assets/videos/scene_1_1.mp4.asset.json";
+import academie from "@/assets/videos/academie_collagene_reduced.mp4.asset.json";
 // All editable site content lives here.
 export const CONTACT = {
   email: "victoromogbemi@gmail.com",
@@ -13,20 +20,18 @@ export const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-const V = "https://storage.googleapis.com/gtv-videos-bucket/sample/";
-export const SHOWREEL = V + "ForBiggerBlazes.mp4";
+export const SHOWREEL = kayla.url;
 
-export const CATEGORIES = ["All", "Product Commercials", "UGC Ads", "Cinematic Ads", "Animation", "Social Ads"] as const;
+export const CATEGORIES = ["All", "Product Commercials", "UGC Ads", "Cinematic Ads", "Social Ads"] as const;
 
 export const WORKS = [
-  { title: "Aurum — Fragrance Launch", category: "Product Commercials", video: V + "ForBiggerEscapes.mp4", size: "lg" },
-  { title: "Nightdrive", category: "Cinematic Ads", video: V + "ForBiggerJoyrides.mp4", size: "sm" },
-  { title: "Glow Routine", category: "UGC Ads", video: V + "ForBiggerFun.mp4", size: "sm" },
-  { title: "Dreamforge", category: "Animation", video: V + "ForBiggerMeltdowns.mp4", size: "sm" },
-  { title: "Pulse Sneakers", category: "Social Ads", video: V + "ForBiggerBlazes.mp4", size: "sm" },
-  { title: "Echoes of Tomorrow", category: "Cinematic Ads", video: V + "ForBiggerEscapes.mp4", size: "lg" },
-  { title: "Brew & Co.", category: "Product Commercials", video: V + "ForBiggerFun.mp4", size: "sm" },
-  { title: "Daily Unbox", category: "UGC Ads", video: V + "ForBiggerJoyrides.mp4", size: "sm" },
+  { title: "Kayla", category: "Cinematic Ads", video: kayla.url, size: "lg" },
+  { title: "Monster Energy", category: "Product Commercials", video: monster.url, size: "sm" },
+  { title: "Silk Elements", category: "UGC Ads", video: silk.url, size: "sm" },
+  { title: "Opay", category: "Social Ads", video: opay.url, size: "sm" },
+  { title: "Glovo", category: "Social Ads", video: glovo.url, size: "sm" },
+  { title: "Académie Collagène", category: "Product Commercials", video: academie.url, size: "sm" },
+  { title: "Scene One", category: "Cinematic Ads", video: scene1.url, size: "sm" },
 ] as const;
 
 export const SERVICES = [
